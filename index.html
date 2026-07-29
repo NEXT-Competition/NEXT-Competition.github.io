@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXT Competition — RoverSoftware</title>
+<meta name="description" content="RoverSoftware: a modular Python stack for a ground robot and the touch base station that commands a fleet of them. Declare the hardware, draw the behaviour, drive it.">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="NEXT Competition — RoverSoftware">
+<meta property="og:description" content="Declare the robot. Draw what it does. Then drive it.">
+<meta property="og:url" content="https://next-competition.github.io/">
+<meta property="og:image" content="https://next-competition.github.io/assets/img/dashboard.webp">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">NEXT</span> Competition</a>
+    <nav>
+      <a href="/RoverSoftware/">Handbook</a>
+      <a href="#install">Install</a>
+      <a href="#packages">Packages</a>
+      <a href="/RoverSoftware/architecture.html">Architecture</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ── hero ────────────────────────────────────────────────────────── -->
+<div class="wrap hero">
+  <p class="eyebrow">Ground robot &amp; fleet base station</p>
+  <h1>Describe the robot.<br>Draw what it does.<br><span class="tape">Then drive it.</span></h1>
+  <p class="lede">
+    RoverSoftware is a modular Python stack for a ground robot and the touch base
+    station that commands a fleet of them. The build is declared from the dashboard
+    rather than compiled in, the behaviour is a state machine you draw, and all of it
+    runs against a simulator before you connect a single wire.
+  </p>
+  <div class="cta">
+    <a class="btn btn-primary" href="/RoverSoftware/">Read the handbook →</a>
+    <a class="btn" href="#install">Install on a rover</a>
+    <a class="btn" href="/RoverSoftware/bringup/simulator.html">Start with no hardware</a>
+  </div>
+
+  <figure class="shot">
+    <img src="assets/img/dashboard.webp" width="1600" height="1000" loading="eager" decoding="async"
+         alt="The RoverSoftware base station: a satellite map filling the screen with three rovers drawn as heading arrows with position trails, a left rail showing throttle, heading and link age above a fleet list, a live camera feed with detection boxes, and a joystick in the bottom-right corner.">
+    <figcaption>
+      The driving view. <strong>Terrain is the lit object</strong> and every panel is pulled
+      back around it — the rover you are calling is filled teal, anything merely planned is
+      amber, and the stop button never moves.
+    </figcaption>
+  </figure>
+</div>
+
+<!-- ── what it is ──────────────────────────────────────────────────── -->
+<section>
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="section-lede">
+      Nothing here needs a robot until you want one. Start the simulator and click along.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">No hardware</span>
+        <h3>Runs on a laptop</h3>
+        <p>Three simulated rovers in one command. The real engine, the real protocol — just no radio.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Declared</span>
+        <h3>Motors and mechanisms</h3>
+        <p>The hardware layout is a document the dashboard edits. Adding a motor is a form, not a rebuild.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Drawn</span>
+        <h3>Routines, not Python</h3>
+        <p>Behaviour is a state machine you draw on a canvas. It runs on the robot itself.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Radio</span>
+        <h3>XBee fleet link</h3>
+        <p>Newline-delimited JSON over XBee. One drive-command type, fleet-wide.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Vision</span>
+        <h3>On-sensor detection</h3>
+        <p>A trained detector converted to run inside a Sony IMX500 — the Pi spends no CPU on inference.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Offline</span>
+        <h3>No uplink required</h3>
+        <p>Map tiles, speech and the language model all run locally. It works in a field with no signal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── install ─────────────────────────────────────────────────────── -->
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="section-lede">
+      Signed Debian packages, published from source on every tagged release. Add the
+      repository once and every future release arrives with <code>apt upgrade</code>.
+    </p>
+
+    <div class="install-step">
+      <h3>On a robot or base station <span class="pill">Recommended</span></h3>
+      <p class="note">Raspberry Pi OS / Debian Bookworm or newer.</p>
+      <pre><code><span class="c"># 1 — trust the signing key</span>
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://next-competition.github.io/RoverSoftware/apt/roversoftware-archive-keyring.asc \
+  | sudo tee /etc/apt/keyrings/roversoftware.asc &gt; /dev/null
+
+<span class="c"># 2 — add the repository</span>
+echo "deb [signed-by=/etc/apt/keyrings/roversoftware.asc] https://next-competition.github.io/RoverSoftware/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/roversoftware.list &gt; /dev/null
+
+<span class="c"># 3 — install (pick the one this machine is)</span>
+sudo apt-get update
+sudo apt-get install roversoftware-robot          <span class="c"># on a rover</span>
+sudo apt-get install roversoftware-basestation    <span class="c"># on the base station</span></code></pre>
+    </div>
+
+    <div class="install-step">
+      <h3>A single <code>.deb</code>, no repository</h3>
+      <p class="note">
+        Release assets are versioned, so substitute the version you want —
+        <code>0.2.0</code> here.
+      </p>
+      <pre><code>V=0.2.0
+curl -fLO https://github.com/NEXT-Competition/RoverSoftware/releases/download/v$V/roversoftware-robot_${V}_all.deb
+sudo apt-get install ./roversoftware-robot_${V}_all.deb</code></pre>
+    </div>
+
+    <div class="install-step">
+      <h3>Python package</h3>
+      <p class="note">
+        The wheel is attached to each release; download it, then install the file.
+      </p>
+      <pre><code>pip install roversoftware-0.2.0-py3-none-any.whl</code></pre>
+    </div>
+
+    <div class="install-step">
+      <h3>Desktop base station</h3>
+      <p class="note">
+        A native build for macOS, Windows and Linux is attached to every release —
+        no Raspberry Pi needed to drive a fleet.
+      </p>
+    </div>
+
+    <div class="callout">
+      <strong>Verify what you downloaded.</strong> Every release ships a
+      <code>SHA256SUMS</code>; check it with <code>sha256sum -c SHA256SUMS</code>.
+      The apt repository is GPG-signed, so <code>apt</code> does this for you.
+    </div>
+  </div>
+</section>
+
+<!-- ── packages ────────────────────────────────────────────────────── -->
+<section id="packages">
+  <div class="wrap">
+    <h2>What each package puts where</h2>
+    <p class="section-lede">
+      Both are <code>Architecture: all</code>. Configuration lives under
+      <code>/etc/roversoftware/</code> and survives upgrades.
+    </p>
+
+    <div class="scroll-x">
+      <table class="pkgs">
+        <thead>
+          <tr><th>Package</th><th>Installs to</th><th>Runs as</th><th>Settings</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>roversoftware-robot</td>
+            <td class="what"><code>/opt/roversoftware</code></td>
+            <td class="what"><code>roversoftware-robot</code> systemd service, started on boot</td>
+            <td class="what"><code>/etc/roversoftware/robot.env</code></td>
+          </tr>
+          <tr>
+            <td>roversoftware-basestation</td>
+            <td class="what"><code>/opt/roversoftware-basestation</code></td>
+            <td class="what">
+              <code>roversoftware-basestation</code> (radio, gamepad, tiles) and
+              <code>roversoftware-ui</code> (the touch UI). On a Pi desktop, a
+              full-screen Chromium kiosk autostarts.
+            </td>
+            <td class="what"><code>/etc/roversoftware/basestation.env</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>One dependency is not packaged.</strong> SunFounder's
+      <code>fusion_hat</code> library has to be installed separately per their docs.
+      Without it the motor layer falls back to a no-op mock — the rover runs, it just
+      does not move.
+    </div>
+  </div>
+</section>
+
+<!-- ── documentation ───────────────────────────────────────────────── -->
+<section id="docs">
+  <div class="wrap">
+    <h2>Documentation</h2>
+    <p class="section-lede">
+      The handbook is the whole story, in the order you need it. If you are
+      <strong>driving</strong> at an event, read bring-up 1–4 and stop. If you are
+      <strong>building</strong> a rover, 5–7 are the job.
+    </p>
+
+    <div class="grid">
+      <a class="card" href="/RoverSoftware/bringup/simulator.html">
+        <span class="tag">Start here</span>
+        <h3>Run it, no hardware</h3>
+        <p>Three simulated rovers in one command, before you own a robot.</p>
+      </a>
+      <a class="card" href="/RoverSoftware/install/apt.html">
+        <span class="tag">Install</span>
+        <h3>Install from apt</h3>
+        <p>The long version of the commands above, plus what to do when they fail.</p>
+      </a>
+      <a class="card" href="/RoverSoftware/bringup/hardware.html">
+        <span class="tag">Build</span>
+        <h3>Add motors and mechanisms</h3>
+        <p>The Hardware tab, field by field.</p>
+      </a>
+      <a class="card" href="/RoverSoftware/bringup/routines.html">
+        <span class="tag">Program</span>
+        <h3>Program a routine</h3>
+        <p>A state machine you draw, that runs on the robot.</p>
+      </a>
+      <a class="card" href="/RoverSoftware/reference/wiring.html">
+        <span class="tag">Reference</span>
+        <h3>Wiring and calibration</h3>
+        <p>What connects to what, and how to tell when it is wrong.</p>
+      </a>
+      <a class="card" href="/RoverSoftware/reference/troubleshooting.html">
+        <span class="tag">Reference</span>
+        <h3>When it misbehaves</h3>
+        <p>The failures that actually happen, and what each one means.</p>
+      </a>
+      <a class="card" href="/RoverSoftware/architecture.html">
+        <span class="tag">Deep dive</span>
+        <h3>Architecture, end to end</h3>
+        <p>Radio to controller to motor, and every contract in between.</p>
+      </a>
+      <a class="card" href="/RoverSoftware/model-conversion.html">
+        <span class="tag">Deep dive</span>
+        <h3>Training a detector</h3>
+        <p>Labelled dataset to a network running inside the camera sensor.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>NEXT Competition</span>
+    <nav>
+      <a href="/RoverSoftware/">Handbook</a>
+      <a href="/RoverSoftware/reference/releasing.html">Releases</a>
+      <a href="https://github.com/NEXT-Competition/RoverSoftware">Source</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

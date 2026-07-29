@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The rover marker: a heading arrow, drawn teal, the way the fleet is drawn
+       on the map. Dark plate so it reads on a light browser chrome too. -->
+  <rect width="32" height="32" rx="7" fill="#07090a"/>
+  <path d="M16 6.5 L24.5 25.5 L16 20.5 L7.5 25.5 Z" fill="#2ee6c5"/>
+</svg>
